@@ -2,7 +2,7 @@
 Phasing and scaffolding polyploid genomes based on Hi-C data 
 
 ### Introduction  
-The major problem of scaffolding polyploid genome is that Hi-C signals are frequently detected between allelic haplotypes and any existing stat of art Hi-C scaffolding program  links the allelic haplotypes together. To solve the problem, we developed a new Hi-C scaffolding pipeline, called ALLHIC, specifically tailored to the polyploid genomes. ALLHIC pipeline contains a total of 5 steps: prune, partition, rescue, optimize and build. 
+The major problem of scaffolding polyploid genome is that Hi-C signals are frequently detected between allelic haplotypes and any existing stat of art Hi-C scaffolding program  links the allelic haplotypes together. To solve the problem, we developed a new Hi-C scaffolding pipeline, called ALLHIC, specifically tailored to the polyploid genomes. ALLHIC pipeline contains a total of 5 steps: _prune_, _partition_, _rescue_, _optimize_ and _build_. 
 
 ### Overview of ALLHiC  
 The newly released ALLHiC pipeline contains a total of 5 functions: prune, partition, rescue, optimize and build. Briefly, the prune step removes the inter-allelic links so that the homologous chromosomes are more easily separated individually. The partition function takes pruned bam file as input and clusters the linked contigs based on the linkage suggested by Hi-C, presumably along the same homologous chromosome in a preset number of partitions. The rescue function searches for contigs that are not involved in partition step from original un-pruned bam files and assigned them to specific clusters according Hi-C signal density. The optimize step takes each partition, and optimize the ordering and orientations for all the contigs. Finally, the build step reconstructs each chromosome by concatenating the contigs, adding gaps between the contigs and generating the final genome release in FASTA format.  
@@ -12,7 +12,7 @@ The newly released ALLHiC pipeline contains a total of 5 functions: prune, parti
 ### Citation  
 
 Zhang, X. Ming, R. Tang H. ALLHiC: phasing and scaffolding polyploid genomes based on Hi-C data. Submitted.  
-Zhang, J. Zhang, X. Tang, H. Zhang, Q. et al. Allele-defined genome of the autopolyploid sugarcane Saccharum spontaneum L. Nature Genetics, doi:10.1038/s41588-018-0237-2 (2018). 
+Zhang, J. Zhang, X. Tang, H. Zhang, Q. et al. Allele-defined genome of the autopolyploid sugarcane _Saccharum spontaneum_ L. Nature Genetics, doi:10.1038/s41588-018-0237-2 (2018). 
 
 ### Installation
     $ git clone https://github.com/tangerzhang/ALLHiC
@@ -52,37 +52,32 @@ filterBAM_forHiC.pl sample.bwa_aln.REduced.paired_only.bam sample.clean.sam
 samtools view -bt draft.asm.fasta.fai sample.clean.sam > sample.clean.bam  
 ```
 
-- **Prune**  
+- **_Prune_**  
 > Next, we will used Allele.ctg.table to prune 1) signals that link alleles and 2) weak signals from BAM files
 ```  
 ALLHiC_prune -i Allele.ctg.table -b sample.clean.bam -r draft.asm.fasta  
 ```
-- **Partition**
+- **_Partition_**
 > Assign contigs into a pre-defined number of groups (16 groups in this case).
 ```
 ALLHiC_partition -b prunning.bam -r draft.asm.fasta -e AAGCTT -k 16
 ```
-- **Rescue**  
+- **_Rescue_**  
 > Assign unplaced contigs into partitioned clusters
 ```
 ALLHiC_rescue -b sample.clean.bam -r draft.asm.fasta -c clusters.txt -i counts_AAGCTT.txt
 ``` 
-- **Optimize**
+- **_Optimize_**
 > ordering and orientation for each group.
 ```
 allhic extract sample.clean.bam draft.asm.fasta --RE AAGCTT
 for K in {1..16};do allhic optimize group${K}.txt sample.clean.clm;done
 ```
-- **Build**
+- **_Build_**
 > convert tour format to fasta sequences and agp location file
 ```
 ALLHiC_build draft.asm.fasta
 ```
 > This step will output a list of superscaffolds and un-achored contigs. Check groups.asm.fasta file.
 
-### Sample data
-> Test data can be found in the following link:
-```
-https://pan.baidu.com/s/1_EW7N5qOgpa1hdn95LP26A
-```
 
