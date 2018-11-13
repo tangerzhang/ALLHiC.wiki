@@ -1,0 +1,23 @@
+### Identification of allelic contigs
+
+ALLHiC relies on an allelic contig table (Allele.ctg.table) to remove noisy Hi-C signals. There are a couple of ways to generate this table. We provide a BLAST-based method, which requires a chromosomal level assembly of closely related genome. 
+
+- **Identification of allelic contigs based on BLAST results**  
+> Blast CDS in target genome to CDS file in close related reference  
+> Note: Please modify cds name before running BLAST. The cds name should be same with gene name present in GFF3   
+
+```
+$ blastn -query rice.cds -db Bd.cds -out rice_vs_Sb.blast.out -evalue 0.001 -outfmt 6 -num_threads 4 -num_alignments 1
+```
+> Remove blast hits with identity < 60% and coverage < 80%  
+```
+blastn_parse.pl -i rice_vs_Bd.blast.out -o Erice_vs_Bd.blast.out -q ../4_rice_alleles/T2/riceT2.cds.fasta -b 1 -c 0.6 -d 0.8 
+```
+> Classify alleles based on BLAST results
+```
+classify.pl -i Eblast.out -p 2 -r Bdistachyon_314_v3.1.gene.gff3 -g riceT2.gff3   
+```
+> After running the scripts above, two tables will be generated. Allele.gene.table lists the allelic genes in the order of diplod refernece genome and Allele.ctg.table lists corresponding contig names in the same order. 
+
+The Allele.ctg.table looks like:
+![Allele.ctg.table](https://www.dropbox.com/s/disucut3mwp9ich/Allele.ctg.table.png?raw=1)
