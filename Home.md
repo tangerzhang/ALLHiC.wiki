@@ -24,8 +24,9 @@ Zhang, J. Zhang, X. Tang, H. Zhang, Q. et al. Allele-defined genome of the autop
 ### Installation
     $ git clone https://github.com/tangerzhang/ALLHiC
     $ cd ALLHiC
-    $ chown -R bin/*
-    $ cp bin/* ~/bin
+    $ chmod +x bin/*
+    $ chmod +x scripts/*  
+    $ export PATH=/your/path/to/ALLHiC/scripts/:/your/path/to/ALLHiC/bin/:$PATH
 
 ### Dependencies
 Following is a list of thirty-party programs that will be used in ALLHIC pipeline.   
