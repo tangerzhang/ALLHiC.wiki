@@ -88,4 +88,6 @@ ALLHiC_build draft.asm.fasta
 ```
 > This step will output a list of superscaffolds and un-achored contigs. Check groups.asm.fasta file.
 
+### Tested data can be found in the following link  
+Link: https://pan.baidu.com/s/1efUkvkRDKQ0wi3PdKIfpqw  Password:clj3
 
