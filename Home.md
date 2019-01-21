@@ -32,7 +32,7 @@ Zhang, J. Zhang, X. Tang, H. Zhang, Q. et al. Allele-defined genome of the autop
 Following is a list of thirty-party programs that will be used in ALLHIC pipeline.   
 - [samtools v1.9+](http://samtools.sourceforge.net/)
 - [bedtools](http://bedtools.readthedocs.io/en/latest/)  
-- [matplotlib v2.0+]
+- [matplotlib v2.0+](https://matplotlib.org/users/installing.html)
 
 
 ### Running ALLHiC
