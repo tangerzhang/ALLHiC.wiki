@@ -31,7 +31,8 @@ Zhang, J. Zhang, X. Tang, H. Zhang, Q. et al. Allele-defined genome of the autop
 ### Dependencies
 Following is a list of thirty-party programs that will be used in ALLHIC pipeline.   
 - [samtools v1.9+](http://samtools.sourceforge.net/)
-- [bedtools](http://bedtools.readthedocs.io/en/latest/)
+- [bedtools](http://bedtools.readthedocs.io/en/latest/)  
+- [matplotlib v2.0+]
 
 
 ### Running ALLHiC
@@ -87,6 +88,11 @@ for K in {1..16};do allhic optimize group${K}.txt sample.clean.clm;done
 ALLHiC_build draft.asm.fasta
 ```
 > This step will output a list of superscaffolds and un-achored contigs. Check groups.asm.fasta file.
+- **_plot_**  
+> We will generate the chromatin contact matrix to evaluate genome scaffolding  
+```
+ALLHiC_plot sample.clean.bam groups.agp chrn.list 500k pdf
+```
 
 ### Tested data can be found in the following link  
 ftp://59.79.232.12/  
