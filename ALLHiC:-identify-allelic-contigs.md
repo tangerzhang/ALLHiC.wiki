@@ -20,4 +20,8 @@ classify.pl -i Eblast.out -p 2 -r Bdistachyon_314_v3.1.gene.gff3 -g riceT2.gff3
 > After running the scripts above, two tables will be generated. Allele.gene.table lists the allelic genes in the order of diplod refernece genome and Allele.ctg.table lists corresponding contig names in the same order. 
 
 The Allele.ctg.table looks like:
-![Allele.ctg.table](https://www.dropbox.com/s/disucut3mwp9ich/Allele.ctg.table.png?raw=1)
+![Allele.ctg.table](https://www.dropbox.com/s/disucut3mwp9ich/Allele.ctg.table.png?raw=1)  
+> Format of Allele.ctg.table:  
+> The first two columns are the chromosome ID and position of reference genome.  
+> The 3rd to Nth columns are allelic contigs we identified. Prune step will remove the Hi-C linked reads between allelic contigs.
+
