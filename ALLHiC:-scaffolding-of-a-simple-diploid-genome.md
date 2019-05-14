@@ -1,4 +1,4 @@
-ALLHiC is applicable of a wide range of genomes, including simple diploid genome. Below are the usage of ALLHiC on scaffolding of a simple diploid genome.
+ALLHiC is applicable to a wide range of genomes, including simple diploid genomes. Below are the usage of ALLHiC on scaffolding of a simple diploid genome.
 
 - **Reads alignment** 
 > Mapping reads using bwa aln or mem (same as we did in polyploidy)
