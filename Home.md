@@ -18,7 +18,7 @@ _Prune_ function will firstly allow us to detect allelic contigs, which can be a
 
 ### Citations  
 
-Zhang, X. Zhang, S. Zhao, Q. Ming, R. Tang, H. ALLHiC: assembly of allele-aware, chromosomal scale autopolyploid genomes based on Hi-C data. Submitted.  
+Zhang, X. Zhang, S. Zhao, Q. Ming, R. Tang, H. Assembly of allele-aware, chromosomal scale autopolyploid genomes based on Hi-C data. Nature Plants, doi:10.1038/s41477-019-0487-8 (2019).  
 Zhang, J. Zhang, X. Tang, H. Zhang, Q. et al. Allele-defined genome of the autopolyploid sugarcane _Saccharum spontaneum_ L. Nature Genetics, doi:10.1038/s41588-018-0237-2 (2018). 
 
 ### Installation
