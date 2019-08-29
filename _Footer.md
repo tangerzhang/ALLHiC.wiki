@@ -1,1 +1,1 @@
-© 2017 - 2019, ALLHiC authors
+© 2017 - present, ALLHiC authors
