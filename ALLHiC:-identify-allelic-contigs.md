@@ -25,3 +25,4 @@ The Allele.ctg.table looks like:
 > The first two columns are the chromosome ID and position of reference genome.  
 > The 3rd to Nth columns are allelic contigs we identified. Prune step will remove the Hi-C linked reads between allelic contigs.
 
+In addition, we also provide a GMAP-based method to generate an Allele.ctg.table, which does not require annotation of your target genome. Please see the following link for detailed commands: https://github.com/tangerzhang/ALLHiC/issues/16
