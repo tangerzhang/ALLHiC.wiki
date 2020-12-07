@@ -201,6 +201,5 @@ Input files:
 
 
 ### Tested data can be found in the following link  
-ftp://59.79.232.12/  
-username：AllHiCData  
-password：allhic
+https://pan.baidu.com/s/1caryNh_7tC9GLRdHCWbvDQ  
+password: hgfl
